@@ -14,6 +14,7 @@ public final class MadokuCompatModuleState {
 	public static final String MOBS_ID = "madoku-craft-mobs";
 	public static final String PETS_ID = "madoku-craft-pets";
 	public static final String UTILITY_ID = "madoku-craft-utility";
+	public static final String QUESTS_ID = "madoku-craft-quests";
 
 	private MadokuCompatModuleState() { }
 
