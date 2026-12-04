@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -46,24 +46,25 @@ sourceSets {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	implementation "madoku.craft:madoku-craft-core:${project.core_version}"
-	implementation "madoku.craft:madoku-craft-ecosystem:${project.ecosystem_version}"
-	implementation "madoku.craft:madoku-craft-attributes:${project.attributes_version}"
-	implementation "madoku.craft:madoku-craft-levels:${project.levels_version}"
-	implementation "madoku.craft:madoku-craft-farming:${project.farming_version}"
-	implementation "madoku.craft:madoku-craft-mobs:${project.mobs_version}"
-	implementation "madoku.craft:madoku-craft-pets:${project.pets_version}"
-	implementation "madoku.craft:madoku-craft-items:${project.items_version}"
-	implementation "madoku.craft:madoku-craft-utility:${project.utility_version}"
-	implementation "madoku.craft:madoku-craft-quests:${project.quests_version}"
-	clientImplementation "madoku.craft:madoku-craft-core:${project.core_version}@jar"
-	clientImplementation "madoku.craft:madoku-craft-attributes:${project.attributes_version}@jar"
-	clientImplementation "madoku.craft:madoku-craft-hud:${project.hud_version}@jar"
-	clientImplementation "madoku.craft:madoku-craft-mobs:${project.mobs_version}@jar"
-	clientImplementation "madoku.craft:madoku-craft-pets:${project.pets_version}@jar"
-	clientImplementation "madoku.craft:madoku-craft-quests:${project.quests_version}@jar"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "madoku.craft:madoku-craft-core:${project.core_version}"
+	modImplementation "madoku.craft:madoku-craft-ecosystem:${project.ecosystem_version}"
+	modImplementation "madoku.craft:madoku-craft-attributes:${project.attributes_version}"
+	modImplementation "madoku.craft:madoku-craft-levels:${project.levels_version}"
+	modImplementation "madoku.craft:madoku-craft-farming:${project.farming_version}"
+	modImplementation "madoku.craft:madoku-craft-mobs:${project.mobs_version}"
+	modImplementation "madoku.craft:madoku-craft-pets:${project.pets_version}"
+	modImplementation "madoku.craft:madoku-craft-items:${project.items_version}"
+	modImplementation "madoku.craft:madoku-craft-utility:${project.utility_version}"
+	modImplementation "madoku.craft:madoku-craft-quests:${project.quests_version}"
+	modImplementation "madoku.craft:madoku-craft-core:${project.core_version}@jar"
+	modImplementation "madoku.craft:madoku-craft-attributes:${project.attributes_version}@jar"
+	modImplementation "madoku.craft:madoku-craft-hud:${project.hud_version}@jar"
+	modImplementation "madoku.craft:madoku-craft-mobs:${project.mobs_version}@jar"
+	modImplementation "madoku.craft:madoku-craft-pets:${project.pets_version}@jar"
+	modImplementation "madoku.craft:madoku-craft-quests:${project.quests_version}@jar"
 
 	// Sodium/Iris stay optional runtime mods and are not required to compile
 	// this module. The dependencies above are Madoku's public module APIs,
@@ -84,13 +85,10 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	options.release = 25
+	options.release = 21
 }
 
 java {
 	withSourcesJar()
 
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(25)
-	}
 }

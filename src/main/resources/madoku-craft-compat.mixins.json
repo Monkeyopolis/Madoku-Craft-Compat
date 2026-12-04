@@ -2,7 +2,7 @@
   "required": false,
   "package": "madoku.craft.mixin",
   "plugin": "madoku.craft.mixin.compat.MadokuCompatMixinPlugin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "attributes.LivingEntityArmorDamageMixin",
     "attributes.LivingEntityLuckLootMixin",
