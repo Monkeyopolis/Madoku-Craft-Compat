@@ -92,3 +92,5 @@ java {
 	withSourcesJar()
 
 }
+
+apply from: file("../../gradle/invalidate-core-loom-cache.gradle")
