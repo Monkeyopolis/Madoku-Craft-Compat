@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "attributes.LivingEntityArmorDamageMixin",
-    "attributes.LivingEntityLuckLootMixin",
     "farming.BlockFarmingDropsMixin",
     "farming.LootTableFarmingMixin",
     "utility.ConfiguredFuelValuesMixin",

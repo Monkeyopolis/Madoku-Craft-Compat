@@ -97,7 +97,7 @@ public abstract class LivingEntityArmorDamageMixin {
 	)
 	private boolean madokuCraft$overrideVanillaResistanceCheck(LivingEntity instance, Holder<MobEffect> effect) {
 		if (effect != null
-			&& effect.value() == MobEffects.RESISTANCE.value()
+			&& effect.value() == MobEffects.DAMAGE_RESISTANCE.value()
 			&& ArmorAPIManager.isResistanceEnabled()) {
 			return false;
 		}

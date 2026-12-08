@@ -1,10 +1,8 @@
 package madoku.craft.mixin.attributes;
 
-import madoku.craft.java.attributes.LuckAPIManager;
 import madoku.craft.java.core.loot.LootFeatureAPIManager;
 import madoku.craft.java.core.loot.LootTableEntitiesAPIManager;
 import madoku.craft.java.mob.MobEntityTypeAPIManager;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -12,33 +10,26 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.storage.loot.LootTable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
-import java.util.function.Consumer;
-
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityLuckLootMixin {
 	@Inject(
-		method = "dropFromLootTable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;ZLnet/minecraft/resources/ResourceKey;Ljava/util/function/Consumer;)V",
+		method = "dropFromLootTable(Lnet/minecraft/world/damagesource/DamageSource;Z)V",
 		at = @At("HEAD"),
 		cancellable = true
 	)
 	private void madokuCraft$applyManagedMobDrops(
-		ServerLevel level,
 		DamageSource damageSource,
 		boolean causedByPlayer,
-		ResourceKey<LootTable> lootTableKey,
-		Consumer<ItemStack> consumer,
 		CallbackInfo ci
 	) {
 		LivingEntity livingEntity = (LivingEntity) (Object) this;
-		if (livingEntity == null || level == null || consumer == null || livingEntity.level().isClientSide()) {
+		if (livingEntity == null || livingEntity.level().isClientSide() || !(livingEntity.level() instanceof ServerLevel level)) {
 			return;
 		}
 		if (!LootFeatureAPIManager.isMobEnabled()) {
@@ -80,37 +71,10 @@ public abstract class LivingEntityLuckLootMixin {
 		}
 		for (ItemStack stack : generated) {
 			if (stack != null && !stack.isEmpty()) {
-				consumer.accept(stack);
+				livingEntity.spawnAtLocation(stack, 0.0F);
 			}
 		}
 		ci.cancel();
-	}
-
-	@ModifyVariable(
-		method = "dropFromLootTable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;ZLnet/minecraft/resources/ResourceKey;Ljava/util/function/Consumer;)V",
-		at = @At("HEAD"),
-		argsOnly = true,
-		index = 5
-	)
-	private Consumer<ItemStack> madokuCraft$wrapMobLuckLootConsumer(
-		Consumer<ItemStack> consumer,
-		ServerLevel level,
-		DamageSource damageSource,
-		boolean causedByPlayer,
-		ResourceKey<LootTable> lootTableKey
-	) {
-		LivingEntity livingEntity = (LivingEntity) (Object) this;
-		Consumer<ItemStack> normalizedConsumer = stack -> {
-			consumer.accept(stack);
-		};
-
-		return LuckAPIManager.wrapMobDeathLootConsumer(
-			level,
-			livingEntity,
-			damageSource,
-			causedByPlayer,
-			normalizedConsumer
-		);
 	}
 
 	private static boolean isZombieType(EntityType<?> type) {

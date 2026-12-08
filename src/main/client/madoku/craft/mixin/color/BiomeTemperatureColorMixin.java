@@ -7,7 +7,7 @@ import madoku.craft.java.core.season.SeasonClientAPIManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.biome.Biome;
@@ -51,7 +51,7 @@ public final class BiomeTemperatureColorMixin {
 		}
 
 		Block block = level.getBlockState(pos).getBlock();
-		Identifier blockId = BlockTypeAPIManager.getId(block);
+		ResourceLocation blockId = BlockTypeAPIManager.getId(block);
 		Boolean forcedLeaves = ClientColorContext.forcedLeaves();
 		boolean sampledTarget = isTransitionTarget(blockId);
 		if (!SeasonClientAPIManager.isSynchronized()
@@ -74,7 +74,7 @@ public final class BiomeTemperatureColorMixin {
 		cir.setReturnValue(resolvedColor);
 	}
 
-	private static boolean isTransitionTarget(Identifier blockId) {
+	private static boolean isTransitionTarget(ResourceLocation blockId) {
 		if (blockId == null || !"minecraft".equals(blockId.getNamespace())) {
 			return false;
 		}
