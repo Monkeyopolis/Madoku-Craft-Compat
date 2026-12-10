@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Allows configured Items fuels into the 26.3 furnace fuel slot. */
+/** Allows configured Items fuels into the 26.4 furnace fuel slot. */
 @Mixin(AbstractFurnaceMenu.class)
 public abstract class ConfiguredFuelMenuMixin {
 	@Inject(method = "isFuel(Lnet/minecraft/world/item/ItemStack;)Z", at = @At("RETURN"), cancellable = true)
